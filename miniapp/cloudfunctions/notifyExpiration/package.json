@@ -1,0 +1,9 @@
+{
+  "name": "notifyExpiration",
+  "version": "1.0.0",
+  "description": "会员到期提醒",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

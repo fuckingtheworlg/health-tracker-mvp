@@ -1,0 +1,9 @@
+{
+  "name": "checkSubscription",
+  "version": "1.0.0",
+  "description": "检查订阅状态",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

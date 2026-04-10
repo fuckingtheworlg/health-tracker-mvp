@@ -1,0 +1,306 @@
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  display: flex;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #e5e7eb;
+}
+
+.filter-item {
+  padding: 12rpx 32rpx;
+  margin-right: 20rpx;
+  border-radius: 32rpx;
+  background: #f3f4f6;
+}
+
+.filter-item text {
+  font-size: 28rpx;
+  color: #6b7280;
+}
+
+.filter-item.active {
+  background: #07c160;
+}
+
+.filter-item.active text {
+  color: #fff;
+}
+
+/* 搜索栏 */
+.search-bar {
+  background: #fff;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #e5e7eb;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #f3f4f6;
+  border-radius: 36rpx;
+  padding: 16rpx 24rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 16rpx;
+  color: #9ca3af;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1f2937;
+}
+
+.clear-icon {
+  font-size: 24rpx;
+  color: #9ca3af;
+  padding: 8rpx;
+}
+
+/* 报告列表 */
+.report-scroll {
+  height: calc(100vh - 180rpx);
+}
+
+.report-list {
+  padding: 20rpx;
+}
+
+.report-card {
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24rpx 24rpx 16rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.report-name {
+  font-size: 32rpx;
+  color: #1f2937;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.report-date {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.status-badge {
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+.status-badge.pending {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.status-badge.processing {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.status-badge.completed {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.status-badge.failed {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* 报告信息 */
+.card-body {
+  padding: 20rpx 24rpx;
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 12rpx;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #6b7280;
+  width: 100rpx;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #374151;
+  flex: 1;
+}
+
+/* 统计数据 */
+.card-footer {
+  display: flex;
+  justify-content: space-around;
+  padding: 24rpx;
+  background: #f9fafb;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.stat-num.normal {
+  color: #10b981;
+}
+
+.stat-num.abnormal {
+  color: #ef4444;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-top: 8rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #e5e7eb;
+}
+
+/* 操作按钮 */
+.card-actions {
+  display: flex;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 0;
+  border-right: 1rpx solid #f3f4f6;
+}
+
+.action-btn:last-child {
+  border-right: none;
+}
+
+.action-btn.delete .btn-text {
+  color: #ef4444;
+}
+
+.btn-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.btn-text {
+  font-size: 26rpx;
+  color: #374151;
+}
+
+/* 加载更多 */
+.load-more, .no-more {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.load-more text, .no-more text {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  color: #1f2937;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #6b7280;
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.empty-btn {
+  background: #07c160;
+  padding: 24rpx 60rpx;
+  border-radius: 40rpx;
+}
+
+.empty-btn text {
+  color: #fff;
+  font-size: 30rpx;
+}
+
+/* 悬浮按钮 */
+.fab-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 160rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: #07c160;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.4);
+  z-index: 100;
+}
+
+.fab-icon {
+  color: #fff;
+  font-size: 48rpx;
+  font-weight: 300;
+}

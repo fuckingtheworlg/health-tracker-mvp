@@ -1,0 +1,139 @@
+<view class="container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-item {{currentFilter === 'all' ? 'active' : ''}}" bindtap="setFilter" data-type="all">
+      <text>全部</text>
+    </view>
+    <view class="filter-item {{currentFilter === 'completed' ? 'active' : ''}}" bindtap="setFilter" data-type="completed">
+      <text>已完成</text>
+    </view>
+    <view class="filter-item {{currentFilter === 'abnormal' ? 'active' : ''}}" bindtap="setFilter" data-type="abnormal">
+      <text>有异常</text>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input" 
+        placeholder="搜索报告名称或医院" 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+      <text class="clear-icon" wx:if="{{searchKeyword}}" bindtap="clearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 报告列表 -->
+  <scroll-view 
+    class="report-scroll" 
+    scroll-y 
+    enable-back-to-top
+    bindscrolltolower="loadMore"
+    refresher-enabled
+    refresher-triggered="{{isRefreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view class="report-list" wx:if="{{reports.length > 0}}">
+      <view 
+        class="report-card" 
+        wx:for="{{reports}}" 
+        wx:key="_id"
+        bindtap="goToDetail"
+        data-id="{{item._id}}"
+      >
+        <!-- 报告头部 -->
+        <view class="card-header">
+          <view class="header-left">
+            <text class="report-name">{{item.report_name}}</text>
+            <text class="report-date">{{item.report_date}}</text>
+          </view>
+          <view class="status-badge {{item.ocr_status}}">
+            <text wx:if="{{item.ocr_status === 'pending'}}">待识别</text>
+            <text wx:elif="{{item.ocr_status === 'processing'}}">识别中</text>
+            <text wx:elif="{{item.ocr_status === 'completed'}}">已完成</text>
+            <text wx:elif="{{item.ocr_status === 'failed'}}">失败</text>
+          </view>
+        </view>
+
+        <!-- 报告信息 -->
+        <view class="card-body">
+          <view class="info-row" wx:if="{{item.hospital_name}}">
+            <text class="info-label">医院：</text>
+            <text class="info-value">{{item.hospital_name}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.department}}">
+            <text class="info-label">科室：</text>
+            <text class="info-value">{{item.department}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">图片：</text>
+            <text class="info-value">{{item.image_urls.length}}张</text>
+          </view>
+        </view>
+
+        <!-- 统计数据 -->
+        <view class="card-footer" wx:if="{{item.ocr_status === 'completed'}}">
+          <view class="stat-box">
+            <text class="stat-num">{{item.total_items}}</text>
+            <text class="stat-label">检测项目</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-box">
+            <text class="stat-num {{item.abnormal_items > 0 ? 'abnormal' : 'normal'}}">{{item.abnormal_items}}</text>
+            <text class="stat-label">异常指标</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-box">
+            <text class="stat-num normal">{{item.total_items - item.abnormal_items}}</text>
+            <text class="stat-label">正常指标</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="card-actions">
+          <view class="action-btn" catchtap="viewChart" data-id="{{item._id}}">
+            <text class="btn-icon">📊</text>
+            <text class="btn-text">趋势图</text>
+          </view>
+          <view class="action-btn" catchtap="exportReport" data-id="{{item._id}}">
+            <text class="btn-icon">📤</text>
+            <text class="btn-text">导出</text>
+          </view>
+          <view class="action-btn delete" catchtap="deleteReport" data-id="{{item._id}}">
+            <text class="btn-icon">🗑️</text>
+            <text class="btn-text">删除</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 加载更多 -->
+      <view class="load-more" wx:if="{{hasMore}}">
+        <text wx:if="{{isLoading}}">加载中...</text>
+        <text wx:else>上拉加载更多</text>
+      </view>
+      <view class="no-more" wx:else>
+        <text>没有更多数据了</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📋</text>
+      <text class="empty-title">暂无报告</text>
+      <text class="empty-desc">点击右下角按钮上传您的第一份报告</text>
+      <view class="empty-btn" bindtap="goToUpload">
+        <text>立即上传</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 悬浮按钮 -->
+  <view class="fab-btn" bindtap="goToUpload">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

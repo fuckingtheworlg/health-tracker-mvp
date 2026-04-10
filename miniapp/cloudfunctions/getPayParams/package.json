@@ -1,0 +1,9 @@
+{
+  "name": "getPayParams",
+  "version": "1.0.0",
+  "description": "获取支付参数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

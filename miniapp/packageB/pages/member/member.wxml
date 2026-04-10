@@ -1,0 +1,139 @@
+<view class="container">
+  <!-- 会员状态卡片 -->
+  <view class="member-header">
+    <view class="member-status-card {{memberInfo.memberType}}">
+      <view class="status-content">
+        <text class="status-icon" wx:if="{{memberInfo.memberType !== 'free'}}">👑</text>
+        <text class="status-icon" wx:else>👤</text>
+        <view class="status-info">
+          <text class="status-title">
+            <text wx:if="{{memberInfo.memberType === 'free'}}">免费用户</text>
+            <text wx:elif="{{memberInfo.memberType === 'monthly'}}">月度会员</text>
+            <text wx:elif="{{memberInfo.memberType === 'yearly'}}">年度会员</text>
+          </text>
+          <text class="status-desc" wx:if="{{memberInfo.memberType === 'free'}}">开通会员享受更多功能</text>
+          <text class="status-desc" wx:elif="{{!memberInfo.isExpired}}">
+            有效期至 {{memberInfo.expireTime}}
+          </text>
+          <text class="status-desc expired" wx:else>会员已过期，请续费</text>
+        </view>
+      </view>
+      <view class="renew-btn" wx:if="{{memberInfo.memberType !== 'free'}}" bindtap="showPlans">
+        <text>{{memberInfo.isExpired ? '立即续费' : '续费会员'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 会员特权 -->
+  <view class="section">
+    <view class="section-title">会员特权</view>
+    <view class="privilege-list">
+      <view class="privilege-item">
+        <view class="privilege-icon unlimited">∞</view>
+        <text class="privilege-name">无限识别</text>
+        <text class="privilege-desc">不限次数的OCR识别</text>
+      </view>
+      <view class="privilege-item">
+        <view class="privilege-icon export">📤</view>
+        <text class="privilege-name">数据导出</text>
+        <text class="privilege-desc">支持Excel/PDF导出</text>
+      </view>
+      <view class="privilege-item">
+        <view class="privilege-icon chart">📊</view>
+        <text class="privilege-name">趋势分析</text>
+        <text class="privilege-desc">可视化图表分析</text>
+      </view>
+      <view class="privilege-item">
+        <view class="privilege-icon support">💬</view>
+        <text class="privilege-name">优先支持</text>
+        <text class="privilege-desc">专属客服支持</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 套餐选择 -->
+  <view class="section plans-section" wx:if="{{showPlans}}">
+    <view class="section-title">选择套餐</view>
+    <view class="plan-list">
+      <view 
+        class="plan-card {{selectedPlan === item.id ? 'selected' : ''}} {{item.plan_type}}"
+        wx:for="{{membershipPlans}}"
+        wx:key="id"
+        bindtap="selectPlan"
+        data-id="{{item.id}}"
+      >
+        <view class="plan-badge" wx:if="{{item.plan_type === 'yearly'}}">超值</view>
+        <view class="plan-header">
+          <text class="plan-name">{{item.plan_name}}</text>
+          <view class="plan-price">
+            <text class="price-symbol">¥</text>
+            <text class="price-value">{{item.price}}</text>
+            <text class="price-unit">/{{item.plan_type === 'monthly' ? '月' : '年'}}</text>
+          </view>
+        </view>
+        <view class="plan-original" wx:if="{{item.original_price}}">
+          <text class="original-price">¥{{item.original_price}}</text>
+        </view>
+        <view class="plan-features">
+          <view class="feature-tag" wx:for="{{item.features}}" wx:key="index" wx:for-item="feature">
+            <text>✓ {{feature}}</text>
+          </view>
+        </view>
+        <view class="plan-action">
+          <view class="select-btn">
+            <text>{{selectedPlan === item.id ? '已选择' : '选择'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 支付方式 -->
+  <view class="section" wx:if="{{selectedPlan}}">
+    <view class="section-title">支付方式</view>
+    <view class="payment-list">
+      <view class="payment-item selected">
+        <view class="payment-icon wechat">💬</view>
+        <text class="payment-name">微信支付</text>
+        <view class="payment-check">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 支付按钮 -->
+  <view class="pay-section" wx:if="{{selectedPlan}}">
+    <view class="pay-info">
+      <text class="pay-label">实付金额：</text>
+      <text class="pay-amount">¥{{selectedPlanPrice}}</text>
+    </view>
+    <view class="pay-btn {{paying ? 'disabled' : ''}}" bindtap="createOrder">
+      <text wx:if="{{!paying}}">立即支付</text>
+      <text wx:else>支付中...</text>
+    </view>
+  </view>
+
+  <!-- 会员说明 -->
+  <view class="section notice-section">
+    <view class="section-title">会员说明</view>
+    <view class="notice-list">
+      <view class="notice-item">
+        <text class="notice-dot">1.</text>
+        <text class="notice-text">会员服务一经开通，不支持退款</text>
+      </view>
+      <view class="notice-item">
+        <text class="notice-dot">2.</text>
+        <text class="notice-text">会员到期后，数据将保留，但部分功能受限</text>
+      </view>
+      <view class="notice-item">
+        <text class="notice-dot">3.</text>
+        <text class="notice-text">如有问题，请联系客服：support@health-tracker.com</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单记录入口 -->
+  <view class="order-entry" bindtap="goToOrders">
+    <text class="entry-text">查看订单记录</text>
+    <text class="entry-arrow">></text>
+  </view>
+</view>

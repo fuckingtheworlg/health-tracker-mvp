@@ -1,0 +1,104 @@
+<view class="container">
+  <!-- 图片上传区域 -->
+  <view class="upload-section">
+    <view class="section-title">上传检查报告</view>
+    <view class="upload-tips">
+      <text class="tip-text">支持JPG/PNG格式，单张不超过5MB，最多{{maxImageCount}}张</text>
+    </view>
+    <view class="ocr-notice">
+      <text class="notice-text">请确保报告清晰、无遮挡，支持不同医院报告格式，识别失败可重新上传</text>
+    </view>
+    
+    <!-- 图片列表 -->
+    <view class="image-grid">
+      <view class="image-item" wx:for="{{images}}" wx:key="index">
+        <image src="{{item.path}}" mode="aspectFill" class="preview-img"/>
+        <view class="image-actions">
+          <text class="action-btn preview" bindtap="previewImage" data-index="{{index}}">👁</text>
+          <text class="action-btn delete" bindtap="deleteImage" data-index="{{index}}">✕</text>
+        </view>
+        <view class="image-size">{{item.sizeStr}}</view>
+      </view>
+      
+      <!-- 添加按钮 -->
+      <view class="add-btn" bindtap="chooseImage" wx:if="{{images.length < maxImageCount}}">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加图片</text>
+        <text class="add-count">{{images.length}}/{{maxImageCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 报告信息表单 -->
+  <view class="form-section">
+    <view class="section-title">报告信息（选填）</view>
+    
+    <view class="form-item">
+      <text class="form-label">报告名称</text>
+      <input 
+        class="form-input" 
+        placeholder="如：血常规检查"
+        value="{{reportName}}"
+        data-field="reportName"
+        bindinput="onInput"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">检查日期</text>
+      <picker mode="date" value="{{reportDate}}" bindchange="onDateChange">
+        <view class="picker-value">
+          <text wx:if="{{reportDate}}">{{reportDate}}</text>
+          <text class="placeholder" wx:else>请选择日期</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">医院名称</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入医院名称"
+        value="{{hospitalName}}"
+        data-field="hospitalName"
+        bindinput="onInput"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">科室</text>
+      <input 
+        class="form-input" 
+        placeholder="如：检验科"
+        value="{{department}}"
+        data-field="department"
+        bindinput="onInput"
+      />
+    </view>
+  </view>
+
+  <!-- 会员提示 -->
+  <view class="member-tip" wx:if="{{!isMember}}">
+    <text class="tip-icon">💡</text>
+    <text class="tip-content">今日剩余免费识别次数：{{remainingCount}}次，开通会员享受无限次识别</text>
+    <text class="tip-action" bindtap="goToMember">去开通</text>
+  </view>
+
+  <!-- 上传按钮 -->
+  <view class="footer">
+    <view class="upload-btn {{uploading || images.length === 0 ? 'disabled' : ''}}" bindtap="startUpload">
+      <block wx:if="{{!uploading}}">
+        <text class="btn-text">开始识别</text>
+      </block>
+      <block wx:else>
+        <view class="progress-wrap">
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{uploadProgress}}%"></view>
+          </view>
+          <text class="progress-text">{{progressText || (uploadProgress + '%')}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

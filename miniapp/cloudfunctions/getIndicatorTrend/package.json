@@ -1,0 +1,9 @@
+{
+  "name": "getIndicatorTrend",
+  "version": "1.0.0",
+  "description": "获取指标趋势数据",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

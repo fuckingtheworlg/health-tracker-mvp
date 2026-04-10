@@ -1,0 +1,61 @@
+<view class="container">
+  <!-- 指标选择 -->
+  <view class="section">
+    <view class="section-title">选择指标</view>
+    <picker mode="selector" range="{{indicatorDict}}" range-key="indicator_name" bindchange="onIndicatorChange">
+      <view class="picker-box">
+        <text wx:if="{{!selectedIndicator}}">请选择指标</text>
+        <text wx:else>{{selectedIndicator.indicator_name}} ({{selectedIndicator.indicator_code}})</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 指标值输入 -->
+  <view class="section" wx:if="{{selectedIndicator}}">
+    <view class="section-title">指标值</view>
+    <view class="input-group">
+      <input 
+        class="value-input" 
+        type="digit"
+        placeholder="请输入数值"
+        value="{{indicatorValue}}"
+        bindinput="onValueInput"
+      />
+      <text class="unit-text">{{selectedIndicator.unit}}</text>
+    </view>
+  </view>
+
+  <!-- 参考范围 -->
+  <view class="section" wx:if="{{selectedIndicator}}">
+    <view class="section-title">参考范围</view>
+    <view class="range-display">
+      <text class="range-value">{{selectedIndicator.reference_range}}</text>
+      <text class="range-unit">{{selectedIndicator.unit}}</text>
+    </view>
+    <view class="range-desc">{{selectedIndicator.description}}</view>
+  </view>
+
+  <!-- 状态预览 -->
+  <view class="section" wx:if="{{indicatorValue}}">
+    <view class="section-title">状态预览</view>
+    <view class="status-preview {{status}}">
+      <text class="status-icon">
+        <text wx:if="{{status === 'normal'}}">✓</text>
+        <text wx:else>!</text>
+      </text>
+      <text class="status-text">
+        <text wx:if="{{status === 'normal'}}">正常</text>
+        <text wx:elif="{{status === 'abnormal_high'}}">偏高</text>
+        <text wx:elif="{{status === 'abnormal_low'}}">偏低</text>
+      </text>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="footer">
+    <view class="save-btn {{!canSave ? 'disabled' : ''}}" bindtap="saveIndicator">
+      <text>保存指标</text>
+    </view>
+  </view>
+</view>

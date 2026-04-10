@@ -1,0 +1,110 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-info">
+      <image 
+        class="user-avatar" 
+        src="{{userInfo.avatarUrl}}"
+        bindtap="chooseAvatar"
+        wx:if="{{userInfo.avatarUrl}}"
+      />
+      <view class="user-avatar avatar-default" bindtap="chooseAvatar" wx:else>
+        <text class="avatar-text">{{userInfo.nickName ? userInfo.nickName[0] : '?'}}</text>
+      </view>
+      <view class="user-detail">
+        <text class="user-name">{{userInfo.nickName || '点击登录'}}</text>
+        <view class="member-badge {{memberInfo.memberType}}">
+          <text wx:if="{{memberInfo.memberType === 'free'}}">免费用户</text>
+          <text wx:elif="{{memberInfo.memberType === 'monthly'}}">月度会员</text>
+          <text wx:elif="{{memberInfo.memberType === 'yearly'}}">年度会员</text>
+        </view>
+      </view>
+    </view>
+    <view class="login-btn" wx:if="{{!isLogin}}" bindtap="doLogin">
+      <text>立即登录</text>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-card" wx:if="{{isLogin}}">
+    <view class="stat-item" bindtap="goToReports">
+      <text class="stat-num">{{userStats.reportCount}}</text>
+      <text class="stat-label">报告数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{userStats.indicatorCount}}</text>
+      <text class="stat-label">指标数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{userStats.daysCount}}</text>
+      <text class="stat-label">使用天数</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-title">我的服务</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToMember">
+        <view class="menu-icon member">👑</view>
+        <text class="menu-name">会员中心</text>
+        <view class="menu-extra">
+          <text class="extra-text" wx:if="{{memberInfo.memberType === 'free'}}">未开通</text>
+          <text class="extra-text active" wx:elif="{{!memberInfo.isExpired}}">有效期至{{memberInfo.expireTime}}</text>
+          <text class="extra-text expired" wx:else>已过期</text>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToOrders">
+        <view class="menu-icon order">📋</view>
+        <text class="menu-name">我的订单</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToCharts">
+        <view class="menu-icon chart">📊</view>
+        <text class="menu-name">趋势分析</text>
+        <view class="menu-extra">
+          <text class="vip-tag">VIP</text>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置菜单 -->
+  <view class="menu-section">
+    <view class="menu-title">设置</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="clearCache">
+        <view class="menu-icon cache">🗑️</view>
+        <text class="menu-name">清除缓存</text>
+        <text class="menu-extra">{{cacheSize}}</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="contactSupport">
+        <view class="menu-icon support">💬</view>
+        <text class="menu-name">联系客服</text>
+        <text class="menu-arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="aboutUs">
+        <view class="menu-icon about">ℹ️</view>
+        <text class="menu-name">关于我们</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{isLogin}}">
+    <view class="logout-btn" bindtap="logout">
+      <text>退出登录</text>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>健康指标管理 v1.0.0</text>
+  </view>
+</view>

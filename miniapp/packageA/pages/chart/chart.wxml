@@ -1,0 +1,127 @@
+<view class="container">
+  <!-- 指标选择器 -->
+  <view class="indicator-selector">
+    <scroll-view class="indicator-scroll" scroll-x>
+      <view class="indicator-tabs">
+        <view 
+          class="indicator-tab {{selectedIndicator === item.code ? 'active' : ''}}"
+          wx:for="{{indicatorList}}"
+          wx:key="code"
+          bindtap="selectIndicator"
+          data-code="{{item.code}}"
+        >
+          <text class="tab-name">{{item.name}}</text>
+          <text class="tab-unit">{{item.unit}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 图表区域 -->
+  <view class="chart-section">
+    <view class="chart-header">
+      <text class="chart-title">{{currentIndicator.name}}趋势图</text>
+      <view class="chart-actions">
+        <view class="chart-type-switch" bindtap="switchChartType">
+          <text>{{chartType === 'line' ? '折线图' : '柱状图'}}</text>
+        </view>
+        <view class="time-range">
+          <picker mode="selector" range="{{timeRanges}}" value="{{timeRangeIndex}}" bindchange="onTimeRangeChange">
+            <view class="range-picker">
+              <text>{{timeRanges[timeRangeIndex]}}</text>
+              <text class="arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- 趋势描述 -->
+    <view class="trend-desc" wx:if="{{statistics.trend}}">
+      <text class="trend-text">{{statistics.trend}}</text>
+    </view>
+
+    <!-- 无数据提示 -->
+    <view class="no-data" wx:if="{{noData}}">
+      <text class="no-data-text">暂无该指标的检测数据</text>
+      <text class="no-data-tip">上传检查报告后即可查看趋势分析</text>
+    </view>
+
+    <!-- 图表容器 -->
+    <view class="chart-container" wx:if="{{!noData}}">
+      <ec-canvas 
+        id="trendChart" 
+        canvas-id="trendChart" 
+        ec="{{ec}}"
+        force-use-old-canvas="{{true}}"
+        class="chart-canvas"
+      ></ec-canvas>
+    </view>
+
+    <!-- 参考范围说明 -->
+    <view class="reference-info">
+      <view class="ref-item">
+        <view class="ref-dot normal"></view>
+        <text class="ref-label">正常范围: {{currentIndicator.referenceRange}}</text>
+      </view>
+      <view class="ref-item">
+        <view class="ref-dot current"></view>
+        <text class="ref-label">当前值: {{currentValue || '--'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-section">
+    <view class="stats-title">数据统计</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-label">检测次数</text>
+        <text class="stat-value">{{statistics.count}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">平均值</text>
+        <text class="stat-value">{{statistics.avg}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">最高值</text>
+        <text class="stat-value {{statistics.max > currentIndicator.max ? 'abnormal' : ''}}">{{statistics.max}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">最低值</text>
+        <text class="stat-value {{statistics.min < currentIndicator.min ? 'abnormal' : ''}}">{{statistics.min}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="history-section">
+    <view class="section-header">
+      <text class="section-title">历史记录</text>
+    </view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{historyData}}" wx:key="date">
+        <view class="history-date">{{item.date}}</view>
+        <view class="history-value {{item.status}}">
+          <text class="value-num">{{item.value}}</text>
+          <text class="value-unit">{{currentIndicator.unit}}</text>
+        </view>
+        <view class="history-status">
+          <text class="status-badge {{item.status}}">
+            <text wx:if="{{item.status === 'normal'}}">正常</text>
+            <text wx:elif="{{item.status === 'abnormal_high'}}">偏高</text>
+            <text wx:elif="{{item.status === 'abnormal_low'}}">偏低</text>
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康建议 -->
+  <view class="advice-section" wx:if="{{healthAdvice}}">
+    <view class="section-title">健康建议</view>
+    <view class="advice-content">
+      <text class="advice-text">{{healthAdvice}}</text>
+    </view>
+  </view>
+</view>

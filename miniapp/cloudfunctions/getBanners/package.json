@@ -1,0 +1,9 @@
+{
+  "name": "getBanners",
+  "version": "1.0.0",
+  "description": "获取轮播图",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

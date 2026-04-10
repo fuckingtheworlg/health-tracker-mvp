@@ -1,0 +1,176 @@
+<view class="container">
+  <!-- 报告头部信息 -->
+  <view class="report-header">
+    <view class="header-top">
+      <text class="report-title">{{report.report_name}}</text>
+      <view class="status-tag {{report.ocr_status}}">
+        <text wx:if="{{report.ocr_status === 'pending'}}">待识别</text>
+        <text wx:elif="{{report.ocr_status === 'processing'}}">识别中</text>
+        <text wx:elif="{{report.ocr_status === 'completed'}}">已完成</text>
+        <text wx:elif="{{report.ocr_status === 'failed'}}">识别失败</text>
+      </view>
+    </view>
+    <view class="header-info">
+      <view class="info-item" wx:if="{{report.hospital_name}}">
+        <text class="info-icon">🏥</text>
+        <text class="info-text">{{report.hospital_name}}</text>
+      </view>
+      <view class="info-item" wx:if="{{report.department}}">
+        <text class="info-icon">👨‍⚕️</text>
+        <text class="info-text">{{report.department}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">📅</text>
+        <text class="info-text">{{report.report_date}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图片预览区 -->
+  <view class="section">
+    <view class="section-title">报告图片</view>
+    <scroll-view class="image-scroll" scroll-x>
+      <view class="image-list">
+        <view 
+          class="image-item" 
+          wx:for="{{report.image_urls}}" 
+          wx:key="index"
+          bindtap="previewImage"
+          data-index="{{index}}"
+        >
+          <image src="{{item}}" mode="aspectFill" class="report-image"/>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 识别结果 -->
+  <view class="section" wx:if="{{report.ocr_status === 'completed'}}">
+    <view class="section-header">
+      <text class="section-title">识别结果</text>
+      <view class="header-actions">
+        <text class="edit-btn" bindtap="toggleEdit" wx:if="{{!isEditing}}">✏️ 编辑</text>
+        <text class="save-btn" bindtap="saveChanges" wx:if="{{isEditing}}">✓ 保存</text>
+        <text class="cancel-btn" bindtap="toggleEdit" wx:if="{{isEditing}}">✕ 取消</text>
+      </view>
+    </view>
+
+    <!-- 统计概览 -->
+    <view class="stats-overview">
+      <view class="stat-card total">
+        <text class="stat-value">{{indicators.length}}</text>
+        <text class="stat-label">检测项目</text>
+      </view>
+      <view class="stat-card normal">
+        <text class="stat-value">{{normalCount}}</text>
+        <text class="stat-label">正常</text>
+      </view>
+      <view class="stat-card abnormal">
+        <text class="stat-value">{{abnormalCount}}</text>
+        <text class="stat-label">异常</text>
+      </view>
+    </view>
+
+    <!-- 指标列表（长按弹出编辑） -->
+    <view class="indicator-list">
+      <view 
+        class="indicator-item {{item.status}} {{item.is_manual ? 'manual' : ''}}" 
+        wx:for="{{indicators}}" 
+        wx:key="_id"
+        bindlongpress="onLongPressIndicator"
+        data-index="{{index}}"
+      >
+        <view class="indicator-main">
+          <view class="indicator-name-wrap">
+            <text class="indicator-name">{{item.indicator_name}}</text>
+            <text class="manual-tag" wx:if="{{item.is_manual}}">手动</text>
+          </view>
+          <view class="indicator-value-wrap">
+            <block wx:if="{{editingIndex !== index}}">
+              <text class="indicator-value {{item.status}}">{{item.indicator_value}}</text>
+              <text class="indicator-unit">{{item.unit}}</text>
+            </block>
+            <block wx:else>
+              <input 
+                class="value-input" 
+                value="{{item.indicator_value}}"
+                data-index="{{index}}"
+                bindinput="onValueChange"
+                bindblur="onEditBlur"
+                type="digit"
+                focus="{{true}}"
+              />
+              <text class="indicator-unit">{{item.unit}}</text>
+            </block>
+          </view>
+        </view>
+        <view class="indicator-range">
+          <text class="range-label">参考范围：</text>
+          <text class="range-value">{{item.reference_range}}</text>
+          <text class="status-text {{item.status}}">
+            <text wx:if="{{item.status === 'normal'}}">正常</text>
+            <text wx:elif="{{item.status === 'abnormal_high'}}">偏高</text>
+            <text wx:elif="{{item.status === 'abnormal_low'}}">偏低</text>
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-indicators" wx:if="{{indicators.length === 0}}">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">未识别到指标数据</text>
+      <text class="empty-tip">请检查图片清晰度或手动添加指标</text>
+    </view>
+  </view>
+
+  <!-- 识别失败 -->
+  <view class="section error-section" wx:if="{{report.ocr_status === 'failed'}}">
+    <view class="error-icon">❌</view>
+    <text class="error-title">识别失败</text>
+    <text class="error-desc">可能是图片不清晰或格式不支持，请重新上传</text>
+    <view class="retry-btn" bindtap="retryOCR">
+      <text>重新识别</text>
+    </view>
+  </view>
+
+  <!-- 识别中 -->
+  <view class="section loading-section" wx:if="{{report.ocr_status === 'processing'}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在识别中...</text>
+    <text class="loading-tip">请稍候，识别完成后将自动刷新</text>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section" wx:if="{{report.remark || isEditing}}">
+    <view class="section-title">备注</view>
+    <block wx:if="{{!isEditing}}">
+      <text class="remark-text">{{report.remark || '暂无备注'}}</text>
+    </block>
+    <block wx:else>
+      <textarea 
+        class="remark-input" 
+        placeholder="添加备注信息..."
+        value="{{report.remark}}"
+        bindinput="onRemarkChange"
+        maxlength="500"
+      />
+    </block>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer-actions" wx:if="{{report.ocr_status === 'completed'}}">
+    <view class="action-btn secondary" bindtap="viewChart">
+      <text class="btn-icon">📊</text>
+      <text class="btn-text">趋势图</text>
+    </view>
+    <view class="action-btn secondary" bindtap="exportReport">
+      <text class="btn-icon">📤</text>
+      <text class="btn-text">导出</text>
+    </view>
+    <view class="action-btn primary" bindtap="addIndicator" wx:if="{{isEditing}}">
+      <text class="btn-icon">+</text>
+      <text class="btn-text">添加指标</text>
+    </view>
+  </view>
+</view>

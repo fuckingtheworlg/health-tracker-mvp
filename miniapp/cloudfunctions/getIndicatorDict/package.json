@@ -1,0 +1,9 @@
+{
+  "name": "getIndicatorDict",
+  "version": "1.0.0",
+  "description": "获取指标字典",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

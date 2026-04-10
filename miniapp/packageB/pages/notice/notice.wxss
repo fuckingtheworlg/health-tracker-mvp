@@ -1,0 +1,141 @@
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding: 20rpx;
+}
+
+/* 公告列表 */
+.notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.notice-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  border-left: 6rpx solid transparent;
+}
+
+.notice-card.top {
+  border-left-color: #ef4444;
+  background: linear-gradient(to right, #fef2f2, #fff);
+}
+
+/* 公告头部 */
+.notice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.notice-tags {
+  display: flex;
+  gap: 12rpx;
+}
+
+.tag {
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.top-tag {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.type-system {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.type-activity {
+  background: #fce7f3;
+  color: #db2777;
+}
+
+.type-update {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.notice-time {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+/* 公告内容 */
+.notice-body {
+  margin-bottom: 20rpx;
+}
+
+.notice-title {
+  font-size: 32rpx;
+  color: #1f2937;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 12rpx;
+  line-height: 1.4;
+}
+
+.notice-summary {
+  font-size: 28rpx;
+  color: #6b7280;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 公告底部 */
+.notice-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.view-count {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.view-detail {
+  font-size: 26rpx;
+  color: #07c160;
+}
+
+/* 加载更多 */
+.load-more, .no-more {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.load-more text, .no-more text {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  color: #6b7280;
+}

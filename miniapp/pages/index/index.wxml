@@ -1,0 +1,140 @@
+<view class="container">
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" indicator-dots autoplay circular interval="3000">
+    <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-url="{{item.link_url}}">
+      <image src="{{item.image_url}}" mode="aspectFill" class="banner-image"/>
+    </swiper-item>
+    <swiper-item wx:if="{{banners.length === 0}}">
+      <view class="banner-placeholder">
+        <text class="placeholder-text">健康指标管理</text>
+        <text class="placeholder-sub">智能识别 · 数据可视化 · 健康管理</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goToUpload">
+      <view class="action-icon upload-icon">
+        <text class="iconfont">📷</text>
+      </view>
+      <text class="action-text">拍照识别</text>
+    </view>
+    <view class="action-item" bindtap="goToReports">
+      <view class="action-icon report-icon">
+        <text class="iconfont">📋</text>
+      </view>
+      <text class="action-text">我的报告</text>
+    </view>
+    <view class="action-item" bindtap="goToCharts">
+      <view class="action-icon chart-icon">
+        <text class="iconfont">📊</text>
+      </view>
+      <text class="action-text">趋势分析</text>
+    </view>
+    <view class="action-item" bindtap="goToMember">
+      <view class="action-icon member-icon">
+        <text class="iconfont">👑</text>
+      </view>
+      <text class="action-text">开通会员</text>
+    </view>
+  </view>
+
+  <!-- 会员状态卡片 -->
+  <view class="member-card" bindtap="goToMember">
+    <view class="member-info">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" wx:if="{{userInfo.avatarUrl}}"/>
+      <view class="avatar avatar-default" wx:else>
+        <text class="avatar-text">{{userInfo.nickName ? userInfo.nickName[0] : '?'}}</text>
+      </view>
+      <view class="member-detail">
+        <text class="nickname">{{userInfo.nickName || '未登录'}}</text>
+        <view class="member-badge {{memberInfo.memberType}}">
+          <text wx:if="{{memberInfo.memberType === 'free'}}">免费用户</text>
+          <text wx:elif="{{memberInfo.memberType === 'monthly'}}">月度会员</text>
+          <text wx:elif="{{memberInfo.memberType === 'yearly'}}">年度会员</text>
+        </view>
+      </view>
+    </view>
+    <view class="member-status" wx:if="{{memberInfo.memberType !== 'free' && !memberInfo.isExpired}}">
+      <text class="expire-text">有效期至 {{memberInfo.expireTime}}</text>
+    </view>
+    <view class="member-status" wx:elif="{{memberInfo.memberType !== 'free' && memberInfo.isExpired}}">
+      <text class="expire-text expired">会员已过期</text>
+    </view>
+    <view class="upgrade-btn" wx:if="{{memberInfo.memberType === 'free' || memberInfo.isExpired}}">
+      <text>立即开通</text>
+    </view>
+  </view>
+
+  <!-- 最近报告 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最近报告</text>
+      <text class="section-more" bindtap="goToReports">查看全部 ></text>
+    </view>
+    <view class="report-list" wx:if="{{recentReports.length > 0}}">
+      <view class="report-item" wx:for="{{recentReports}}" wx:key="id" bindtap="goToReportDetail" data-id="{{item._id}}">
+        <view class="report-info">
+          <text class="report-name">{{item.report_name}}</text>
+          <text class="report-date">{{item.report_date}}</text>
+        </view>
+        <view class="report-stats">
+          <text class="stat-item">{{item.total_items}}项指标</text>
+          <text class="stat-item abnormal" wx:if="{{item.abnormal_items > 0}}">{{item.abnormal_items}}项异常</text>
+          <text class="stat-item normal" wx:else>全部正常</text>
+        </view>
+        <view class="report-status {{item.ocr_status}}">
+          <text wx:if="{{item.ocr_status === 'pending'}}">待识别</text>
+          <text wx:elif="{{item.ocr_status === 'processing'}}">识别中</text>
+          <text wx:elif="{{item.ocr_status === 'completed'}}">已完成</text>
+          <text wx:elif="{{item.ocr_status === 'failed'}}">识别失败</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无报告</text>
+      <text class="empty-sub">点击上方"拍照识别"上传您的第一份报告</text>
+    </view>
+  </view>
+
+  <!-- 公告栏 -->
+  <view class="section" wx:if="{{announcements.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最新公告</text>
+      <text class="section-more" bindtap="goToNotices">更多 ></text>
+    </view>
+    <view class="notice-list">
+      <view class="notice-item" wx:for="{{announcements}}" wx:key="id" bindtap="goToNoticeDetail" data-id="{{item._id}}">
+        <text class="notice-dot" wx:if="{{item.is_new}}">●</text>
+        <text class="notice-title {{item.is_top ? 'top' : ''}}">{{item.is_top ? '[置顶]' : ''}}{{item.title}}</text>
+        <text class="notice-time">{{item.created_at}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能介绍 -->
+  <view class="section features">
+    <view class="section-header">
+      <text class="section-title">功能介绍</text>
+    </view>
+    <view class="feature-list">
+      <view class="feature-item">
+        <text class="feature-icon">🔍</text>
+        <text class="feature-title">智能OCR识别</text>
+        <text class="feature-desc">自动识别医院检查报告中的各项指标数据</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📈</text>
+        <text class="feature-title">数据可视化</text>
+        <text class="feature-desc">生成趋势图表，直观了解健康指标变化</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📤</text>
+        <text class="feature-title">数据导出</text>
+        <text class="feature-desc">支持导出Excel、PDF格式，方便存档分享</text>
+      </view>
+    </view>
+  </view>
+</view>

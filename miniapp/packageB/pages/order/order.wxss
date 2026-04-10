@@ -1,0 +1,252 @@
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 筛选标签 */
+.filter-tabs {
+  display: flex;
+  background: #fff;
+  padding: 0 30rpx;
+  border-bottom: 1rpx solid #e5e7eb;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  position: relative;
+}
+
+.tab-item text {
+  font-size: 30rpx;
+  color: #6b7280;
+}
+
+.tab-item.active text {
+  color: #07c160;
+  font-weight: 500;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background: #07c160;
+  border-radius: 2rpx;
+}
+
+/* 订单列表 */
+.order-scroll {
+  height: calc(100vh - 100rpx);
+}
+
+.order-list {
+  padding: 20rpx;
+}
+
+.order-card {
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+/* 订单头部 */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.order-no {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+.order-status {
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.order-status.pending {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.order-status.paid {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.order-status.cancelled,
+.order-status.refunded {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+/* 订单内容 */
+.order-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+}
+
+.plan-info {
+  display: flex;
+  align-items: center;
+}
+
+.plan-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40rpx;
+  margin-right: 24rpx;
+}
+
+.plan-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-name {
+  font-size: 32rpx;
+  color: #1f2937;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.plan-duration {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 28rpx;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.price-value {
+  font-size: 44rpx;
+  color: #ef4444;
+  font-weight: 700;
+}
+
+/* 订单信息 */
+.order-info {
+  padding: 0 30rpx 24rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 12rpx;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #9ca3af;
+  width: 140rpx;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #374151;
+  flex: 1;
+}
+
+/* 订单操作 */
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  padding: 24rpx 30rpx;
+}
+
+.action-btn {
+  padding: 16rpx 32rpx;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+}
+
+.action-btn.cancel {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.action-btn.pay {
+  background: #07c160;
+  color: #fff;
+}
+
+/* 加载更多 */
+.load-more, .no-more {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.load-more text, .no-more text {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  color: #1f2937;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #6b7280;
+  margin-bottom: 40rpx;
+}
+
+.empty-btn {
+  background: #07c160;
+  padding: 24rpx 60rpx;
+  border-radius: 40rpx;
+}
+
+.empty-btn text {
+  color: #fff;
+  font-size: 30rpx;
+}

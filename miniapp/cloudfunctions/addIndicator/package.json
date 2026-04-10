@@ -1,0 +1,9 @@
+{
+  "name": "addIndicator",
+  "version": "1.0.0",
+  "description": "添加指标",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
